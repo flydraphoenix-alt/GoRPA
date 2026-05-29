@@ -1,0 +1,13 @@
+{
+  "name": "gorpa",
+  "outputtype": "desktop",
+  "productname": "gorpa",
+  "version": "0.1.0",
+  "frontend:installcommand": "",
+  "frontend:buildcommand": "",
+  "frontend:devcommand": "",
+  "devserverurl": "http://localhost:3416",
+  "apwworks": false,
+  "outputfilename": "gorpa",
+  "debounceMS": 100
+}

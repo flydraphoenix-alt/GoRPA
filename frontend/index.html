@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gorpa — RPA 自动化</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="sidebar-logo">gorpa</div>
+    <nav>
+      <button class="nav-btn active" data-view="monitor">
+        <span class="nav-icon">&#9654;</span> 执行监控
+      </button>
+      <button class="nav-btn" data-view="editor">
+        <span class="nav-icon">&#9998;</span> 流程编辑
+      </button>
+      <button class="nav-btn" data-view="picker">
+        <span class="nav-icon">&#128269;</span> 元素拾取
+      </button>
+      <button class="nav-btn" data-view="logs">
+        <span class="nav-icon">&#128203;</span> 日志
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <span id="status-text">就绪</span>
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <!-- Run Monitor View -->
+    <section id="view-monitor" class="view active">
+      <div class="toolbar">
+        <button id="btn-select-flow" class="btn">&#128193; 选择流程</button>
+        <button id="btn-start" class="btn btn-primary" disabled>&#9654; 启动</button>
+        <button id="btn-pause" class="btn btn-warning" disabled>&#10074;&#10074; 暂停</button>
+        <button id="btn-stop" class="btn btn-danger" disabled>&#9632; 停止</button>
+        <span id="flow-name" class="flow-name">未选择流程</span>
+      </div>
+      <div id="progress-bar" class="progress-bar" style="display:none">
+        <div class="progress-fill"></div>
+      </div>
+      <div id="step-table-wrap">
+        <table id="step-table">
+          <thead>
+            <tr><th>#</th><th>步骤ID</th><th>动作</th><th>状态</th><th>详情</th></tr>
+          </thead>
+          <tbody id="step-tbody"></tbody>
+        </table>
+      </div>
+      <div class="bottom-panels">
+        <div class="panel">
+          <div class="panel-header">
+            <span>日志</span>
+            <button id="btn-copy-log" class="btn-sm">复制</button>
+            <button id="btn-clear-log" class="btn-sm">清除</button>
+          </div>
+          <div id="log-output" class="log-output"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <span>变量</span>
+            <button id="btn-refresh-vars" class="btn-sm">刷新</button>
+          </div>
+          <div id="vars-output" class="vars-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow Editor View -->
+    <section id="view-editor" class="view">
+      <div class="toolbar">
+        <button id="btn-new-flow" class="btn">&#43; 新建</button>
+        <button id="btn-open-flow" class="btn">&#128193; 打开</button>
+        <button id="btn-save-flow" class="btn">&#128190; 保存</button>
+        <button id="btn-export-yaml" class="btn">导出 YAML</button>
+        <span id="editor-flow-name" class="flow-name">未命名</span>
+      </div>
+      <div id="editor-container">
+        <div id="matrix-wrap">
+          <table id="matrix-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>步骤ID</th>
+                <th>模块</th>
+                <th>动作</th>
+                <th>参数</th>
+                <th>输出</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body" contenteditable="true">
+              <tr class="matrix-row"><td colspan="6" class="hint">点击添加行，或使用右键菜单</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="yaml-preview">
+          <div class="panel-header"><span>YAML 预览</span></div>
+          <pre id="yaml-text"></pre>
+        </div>
+      </div>
+      <div id="editor-status"></div>
+    </section>
+
+    <!-- Element Picker View -->
+    <section id="view-picker" class="view">
+      <div class="toolbar">
+        <input id="picker-url" type="text" placeholder="输入 URL 后回车" class="url-input">
+        <button id="btn-pick" class="btn btn-primary" disabled>&#128269; 拾取</button>
+        <button id="btn-save-element" class="btn" disabled>&#128190; 保存元素</button>
+        <select id="element-site" class="select">
+          <option value="">选择站点...</option>
+        </select>
+        <input id="element-name" type="text" placeholder="元素名称" class="text-input">
+      </div>
+      <div id="picker-browser-wrap">
+        <iframe id="picker-iframe" src="" sandbox="allow-scripts allow-same-origin allow-forms" style="display:none"></iframe>
+        <div id="picker-placeholder">
+          <p>在上方输入 URL 并回车，加载页面后点击"拾取"按钮进入拾取模式</p>
+        </div>
+      </div>
+      <div id="candidates-panel">
+        <div class="panel-header"><span>推荐选择器</span></div>
+        <div id="candidates-list"></div>
+      </div>
+    </section>
+
+    <!-- Logs View -->
+    <section id="view-logs" class="view">
+      <div class="toolbar">
+        <button id="btn-reload-logs" class="btn">&#128260; 刷新</button>
+        <button id="btn-clear-all-logs" class="btn">清除</button>
+      </div>
+      <div id="log-entries"></div>
+    </section>
+
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
